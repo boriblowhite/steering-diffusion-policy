@@ -1,0 +1,18 @@
+{
+  "git_commit": null,
+  "argv": [
+    "scripts/steer.py",
+    "--config",
+    "configs/steer_quad.yaml",
+    "--method",
+    "am_memoryless",
+    "--beta",
+    "1",
+    "--seed",
+    "0",
+    "--experiment",
+    "convergence_quad/lr=1e-5_it=450",
+    "adjoint_matching.lr=1e-5"
+  ],
+  "time_utc": "2026-12-21T06:06:56+00:00"
+}

@@ -1,0 +1,17 @@
+{
+  "git_commit": null,
+  "argv": [
+    "scripts/steer.py",
+    "--config",
+    "configs/steer_quad.yaml",
+    "--method",
+    "am_memoryless",
+    "--beta",
+    "4",
+    "--seed",
+    "3",
+    "--experiment",
+    "steer_quad"
+  ],
+  "time_utc": "2026-12-21T07:01:30+00:00"
+}

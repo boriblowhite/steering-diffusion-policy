@@ -1,0 +1,51 @@
+policy:
+  checkpoint: checkpoints/train_0/epoch=0550-test_mean_score=0.969.ckpt
+  obs_type: state
+  obs_horizon: 2
+  pred_horizon: 16
+  action_horizon: 8
+sampler:
+  num_steps: 20
+  eta: 1.0
+reward:
+  kind: quadratic
+  side: left
+  target: 75.0
+  width: 100.0
+betas:
+- 4.0
+- 2.0
+- 1.0
+- 0.5
+states: results/reproduce/eval_states.json
+obs_pool: results/reproduce/eval
+adjoint_matching:
+  iterations: 450
+  batch_size: 256
+  loss_steps: 8
+  lr: 1.0e-05
+  lr_schedule: cosine
+  ema_decay: 0.99
+  ema_start: 50
+  grad_clip: 1.0
+  log_every: 10
+  eval_state_fraction: 0.5
+  non_memoryless_eta: 0.3
+guidance:
+  batch_size: 2048
+best_of_n:
+  n: 16
+smc:
+  n_particles: 16
+  ess_threshold: 0.5
+eval:
+  threshold: 10.0
+  num_samples: 2000
+  num_kl_samples: 8000
+  num_base_samples: 20000
+  num_episodes: 50
+  max_steps: 300
+device: cuda
+method: best_of_n
+beta: 2.0
+seed: 1
