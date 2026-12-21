@@ -1,0 +1,37 @@
+# run outputs: metrics.json / config.yaml are small and tracked, heavy artifacts are not
+results/**/*.pt
+results/**/*.ckpt
+results/**/*.npz
+# 2 MB; Fig. 7 and Table 3 are rebuilt from it without a GPU
+!results/start_bias/**/offsets.npz
+results/**/*.mp4
+checkpoints/
+data/
+wandb/
+outputs/
+logs/
+# the official code is cloned by scripts/download_assets.sh
+third_party/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# latex
+report/*.aux
+report/*.log
+report/*.out
+report/*.bbl
+report/*.blg
+report/*.synctex.gz
+report/*.xdv
+report/*.fls
+report/*.fdb_latexmk
+report/report_ko.pdf
+
+.DS_Store

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "steerdp"
+version = "0.1.0"
+description = "Steering a Diffusion Policy with adjoint matching: do reward-tilted actions keep their modes?"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Sungmin Yang" }]
+requires-python = ">=3.10"
+# Light core: enough for configs, result I/O, figures and the unit tests (this is what CI installs).
+dependencies = ["numpy", "pyyaml", "matplotlib"]
+
+[project.optional-dependencies]
+# Running the policy and the simulator needs the official Diffusion Policy code and its pinned,
+# older dependencies (gym 0.21, pymunk 6.2.1, diffusers 0.11.1): see scripts/setup_env.sh and
+# requirements.lock, which is the `pip freeze` of the environment used for the report.
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+# B023/B905: closures over loop variables that are used within the same iteration, and zip()
+# over lists built together, are intended here
+ignore = ["B023", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/make_results_md.py" = ["E501"]  # Markdown table rows
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

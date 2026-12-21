@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Steering a Diffusion Policy with Adjoint Matching: Do Reward-Tilted Actions Keep Their Modes?"
+authors:
+  - family-names: Yang
+    given-names: Sungmin
+    affiliation: "Graduate School of Data Science, Seoul National University"
+date-released: 2026-12-21
+license: MIT
+repository-code: "https://github.com/boriblowhite/steering-diffusion-policy"
