@@ -1,0 +1,11 @@
+{
+  "git_commit": null,
+  "argv": [
+    "scripts/memory_diagnostic.py",
+    "--config",
+    "configs/steer.yaml",
+    "--seed",
+    "0"
+  ],
+  "time_utc": "2026-12-20T20:05:05+00:00"
+}
