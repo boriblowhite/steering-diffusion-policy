@@ -1,0 +1,20 @@
+# Reproduction: evaluate the public Push-T checkpoint (Table 1, Fig. 1).
+policy:
+  checkpoint: checkpoints/train_0/epoch=0550-test_mean_score=0.969.ckpt   # scripts/download_assets.sh
+  obs_type: state        # keypoints
+  obs_horizon: 2         # To
+  pred_horizon: 16       # Tp
+  action_horizon: 8      # Ta
+sampler:                 # the checkpoint's own sampler: DDPM, 100 steps
+  num_steps: 100
+  eta: 1.0
+eval:
+  num_episodes: 50       # test initial states, seeds 100000 .. 100049, as in the official runner
+  max_steps: 300
+modes:
+  states: results/reproduce/eval_states.json   # written by scripts/find_states.py
+  threshold: 10.0        # pixels of mean lateral offset needed to count as left / right
+  num_chunks: 2000       # action chunks per state
+  num_rollouts: 50       # closed-loop rollouts per state
+  horizon: 16            # executed steps over which a rollout's side is measured
+device: cuda

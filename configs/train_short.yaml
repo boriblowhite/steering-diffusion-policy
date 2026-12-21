@@ -1,0 +1,14 @@
+# Reproduction: train from scratch with the official code and the checkpoint's own config,
+# stop after 1/10 of its 5000 epochs, and compare with the public training logs at the same
+# epochs. The learning-rate schedule is left as in the full run, so "epoch 500 of ours" and
+# "epoch 500 of the public log" are the same point of the same schedule.
+train:
+  official_repo: third_party/diffusion_policy
+  config_dir: checkpoints          # config.yaml released with the checkpoint
+  config_name: config
+  stop_after_epoch: 500            # public runs: 5000
+  dataset: data/pusht/pusht_cchi_v7_replay.zarr
+  out_dir: outputs/train_short
+public_logs: [checkpoints/train_0/logs.json.txt, checkpoints/train_1/logs.json.txt,
+              checkpoints/train_2/logs.json.txt]
+device: cuda

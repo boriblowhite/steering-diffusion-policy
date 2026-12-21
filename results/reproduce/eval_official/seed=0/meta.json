@@ -1,0 +1,11 @@
+{
+  "git_commit": null,
+  "argv": [
+    "scripts/eval_official.py",
+    "--config",
+    "configs/eval_checkpoint.yaml",
+    "--seed",
+    "0"
+  ],
+  "time_utc": "2026-12-20T19:55:06+00:00"
+}

@@ -1,0 +1,11 @@
+{
+  "git_commit": null,
+  "argv": [
+    "scripts/train_short.py",
+    "--config",
+    "configs/train_short.yaml",
+    "--seed",
+    "42"
+  ],
+  "time_utc": "2026-12-20T20:18:29+00:00"
+}

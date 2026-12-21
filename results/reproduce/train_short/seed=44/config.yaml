@@ -1,0 +1,12 @@
+train:
+  official_repo: third_party/diffusion_policy
+  config_dir: checkpoints
+  config_name: config
+  stop_after_epoch: 500
+  dataset: data/pusht/pusht_cchi_v7_replay.zarr
+  out_dir: outputs/train_short
+public_logs:
+- checkpoints/train_0/logs.json.txt
+- checkpoints/train_1/logs.json.txt
+- checkpoints/train_2/logs.json.txt
+device: cuda

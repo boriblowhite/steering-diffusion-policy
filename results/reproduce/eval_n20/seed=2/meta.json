@@ -1,0 +1,14 @@
+{
+  "git_commit": null,
+  "argv": [
+    "scripts/eval_checkpoint.py",
+    "--config",
+    "configs/eval_checkpoint.yaml",
+    "--seed",
+    "2",
+    "--name",
+    "eval_n20",
+    "sampler.num_steps=20"
+  ],
+  "time_utc": "2026-12-20T20:01:01+00:00"
+}
