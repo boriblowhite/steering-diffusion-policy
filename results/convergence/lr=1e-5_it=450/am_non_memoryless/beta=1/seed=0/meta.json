@@ -1,0 +1,20 @@
+{
+  "git_commit": null,
+  "argv": [
+    "scripts/steer.py",
+    "--config",
+    "configs/steer.yaml",
+    "--method",
+    "am_non_memoryless",
+    "--beta",
+    "1",
+    "--seed",
+    "0",
+    "--experiment",
+    "convergence/lr=1e-5_it=450",
+    "--no-rollouts",
+    "adjoint_matching.lr=1e-5",
+    "adjoint_matching.iterations=450"
+  ],
+  "time_utc": "2026-12-20T22:12:50+00:00"
+}
