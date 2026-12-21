@@ -1,0 +1,45 @@
+# Shared by all four steering methods. Method and beta come from the command line:
+#   python scripts/steer.py --config configs/steer.yaml --method am_memoryless --beta 1 --seed 0
+policy:
+  checkpoint: checkpoints/train_0/epoch=0550-test_mean_score=0.969.ckpt
+  obs_type: state
+  obs_horizon: 2
+  pred_horizon: 16
+  action_horizon: 8
+sampler:                 # base sampler of the extension: ancestral (eta = 1) on 20 strided steps
+  num_steps: 20
+  eta: 1.0
+reward:
+  kind: linear           # r = m / scale (steer_quad.yaml: quadratic)
+  side: left
+  scale: 75.0            # pixels of mean lateral offset per unit of reward (about half the left-right gap)
+betas: [4.0, 2.0, 1.0, 0.5]
+states: results/reproduce/eval_states.json     # where the mode ratio is measured
+obs_pool: results/reproduce/eval               # rollout observations used for fine-tuning
+adjoint_matching:
+  iterations: 450
+  batch_size: 256
+  loss_steps: 8          # noisy steps per iteration that enter the regression
+  lr: 1.0e-5              # chosen by the path-space KL of results/convergence
+  lr_schedule: cosine    # to zero over the run
+  ema_decay: 0.99        # evaluated and saved weights are an EMA of the iterates
+  ema_start: 50
+  grad_clip: 1.0
+  log_every: 10
+  eval_state_fraction: 0.5   # share of fine-tuning observations drawn from the evaluation states
+  non_memoryless_eta: 0.3
+guidance:
+  batch_size: 2048
+best_of_n:
+  n: 16
+smc:
+  n_particles: 16        # same number of base samples per output chunk as best-of-16
+  ess_threshold: 0.5     # resample an observation's particles when ESS < 0.5 N
+eval:
+  threshold: 10.0
+  num_samples: 2000      # action chunks per state, steered
+  num_kl_samples: 8000   # for the path-space KL of the fine-tuned chain
+  num_base_samples: 20000  # action chunks per state from the base sampler, for the prediction
+  num_episodes: 50       # closed-loop rollouts for coverage
+  max_steps: 300
+device: cuda
