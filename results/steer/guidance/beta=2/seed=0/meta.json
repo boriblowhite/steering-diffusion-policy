@@ -1,0 +1,17 @@
+{
+  "git_commit": null,
+  "argv": [
+    "scripts/steer.py",
+    "--config",
+    "configs/steer.yaml",
+    "--method",
+    "guidance",
+    "--beta",
+    "2",
+    "--seed",
+    "0",
+    "--experiment",
+    "steer"
+  ],
+  "time_utc": "2026-12-20T20:47:13+00:00"
+}
