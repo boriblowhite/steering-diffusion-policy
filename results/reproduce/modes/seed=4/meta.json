@@ -1,0 +1,11 @@
+{
+  "git_commit": null,
+  "argv": [
+    "scripts/analyze_modes.py",
+    "--config",
+    "configs/eval_checkpoint.yaml",
+    "--seed",
+    "4"
+  ],
+  "time_utc": "2026-12-20T20:29:58+00:00"
+}
