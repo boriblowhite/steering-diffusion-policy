@@ -120,7 +120,7 @@ What the numbers say:
 | Figure | Shows | Command |
 |---|---|---|
 | Fig. 1 | Mode shares of the base policy, chunks and rollouts | `make fig1` |
-| Fig. 2 | Measured against predicted left-mode share, 4 methods | `make sweep fig2` |
+| Fig. 2 | Measured against predicted left-mode share, 5 methods | `make sweep fig2` |
 | Fig. 3 | Task score after steering | `make fig3` |
 | Fig. 4 | Memoryless ablation over $\eta$ | `make ablation fig4` |
 | Fig. 5 | Adjoint matching against its learning rate | `make convergence fig5` |

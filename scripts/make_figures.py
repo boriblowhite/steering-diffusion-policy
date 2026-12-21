@@ -49,7 +49,7 @@ def main() -> None:
         )
         paths += plotting.fig_over_beta(
             args.results, args.out, key="abs_error",
-            ylabel=r"$|$measured $-$ predicted$|$ left fraction",
+            ylabel="abs. error of the left fraction",
             name="fig2b_error_vs_beta",
         )
         paths += plotting.fig_over_beta(

@@ -119,7 +119,9 @@ def fig_mode_fractions(results: str | Path, out_dir: str | Path) -> list[Path]:
         ax.set_ylim(0, 1)
         ax.grid(axis="x", visible=False)
     axes[0].set_ylabel("fraction")
-    axes[1].legend(ncol=3, loc="upper right")
+    handles, labels = axes[1].get_legend_handles_labels()
+    fig.legend(handles, labels, ncol=3, loc="lower center", bbox_to_anchor=(0.5, 1.0),
+               frameon=False)  # above the panels, clear of the bars and the axes
     return save(fig, out_dir, "fig1_mode_fractions")
 
 
@@ -330,7 +332,7 @@ def fig_convergence(results: str | Path, out_dir: str | Path) -> list[Path]:
                     label=r"theory ($p^*$)")
     axes[0].set_ylabel(r"left-mode fraction at $\beta=1$")
     axes[1].set_yscale("log")
-    axes[1].set_ylabel("path-space KL to the optimum (nats)")
+    axes[1].set_ylabel("path-space KL (nats)")
     axes[0].legend(fontsize=6)
     fig.subplots_adjust(wspace=0.32)
     return save(fig, out_dir, "fig5_convergence")

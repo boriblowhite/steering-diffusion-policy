@@ -67,7 +67,8 @@ def draw(ax, block, goal, agent, chunks, labels, title, annotate=True, fontsize=
     if annotate:
         g, b = np.concatenate(goal), np.concatenate(block)
         kw = dict(fontsize=fontsize, ha="center", zorder=6)
-        ax.text(g[:, 0].mean(), g[:, 1].min() - 12, "target pose", color="#2e8b57", **kw)
+        ax.text(g[:, 0].mean(), g[:, 1].max() + 26, "target pose", color="#2e8b57",
+                **{**kw, "ha": "right"})
         ax.text(b[:, 0].max() + 10, b[:, 1].mean() + 34, "T block", color="#556677",
                 **{**kw, "ha": "left"})
         ax.text(agent[0], agent[1] - 26, "end-effector", color="#4169e1", **kw)
